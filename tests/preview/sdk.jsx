@@ -1,5 +1,5 @@
 /*
- * Stand-in for @hermes/plugin-sdk, so the real pane mounts in a plain browser. It implements only
+ * Stand-in for @hermes/plugin-sdk, so the real widget mounts in a plain browser. It implements only
  * what the plugin imports, with the same contracts as the app: host.state atoms, host.request over
  * scenario fixtures, and a gateway-event emitter the preview script drives.
  */
@@ -9,8 +9,20 @@ import { atom } from 'nanostores'
 
 export { atom, useQuery, useStore as useValue }
 
-export const PANES_AREA = 'panes'
 export const PALETTE_AREA = 'palette'
+export const COMPOSER_AREAS = {
+  top: 'composer.top',
+  bottom: 'composer.bottom',
+  underside: 'composer.underside',
+  leading: 'composer.leading',
+  actions: 'composer.actions',
+  middleware: 'composer.middleware',
+  attachments: 'composer.attachments',
+  microActions: 'composer.microActions',
+  atCompletions: 'composer.atCompletions',
+  modelPill: 'composer.modelPill',
+  contextMenu: 'composer.contextMenu'
+}
 
 export const queryClient = new QueryClient()
 
@@ -65,9 +77,6 @@ export const host = {
     listeners.set(type, set)
     return () => set.delete(listener)
   },
-  revealPane: id => {
-    calls.push({ method: 'revealPane', id })
-  },
   notify: () => 1
 }
 
@@ -79,19 +88,4 @@ export function compactNumber(value) {
   if (num >= 999_950) return scaled(num / 1_000_000, 'M')
   if (num >= 999.5) return scaled(num / 1_000, 'k')
   return `${Math.round(num)}`
-}
-
-export function Codicon({ name, spinning, className = '', style, ...props }) {
-  return (
-    <i
-      aria-hidden="true"
-      className={`codicon codicon-${name}${spinning ? ' codicon-modifier-spin' : ''} ${className}`}
-      style={{ display: 'inline-block', width: '0.8125rem', height: '0.8125rem', ...style }}
-      {...props}
-    />
-  )
-}
-
-export function Tip({ label, children }) {
-  return <span title={typeof label === 'string' ? label : undefined}>{children}</span>
 }

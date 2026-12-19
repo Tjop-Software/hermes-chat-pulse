@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>Chat Pulse preview</title>
     <style>
-      /* The desktop app's theme variables that the pane reads, in both modes. */
+      /* The desktop app's theme variables that the widget reads, in both modes. */
       :root {
         --font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
         --app-bg: #0b0b15;
@@ -25,6 +25,8 @@
         --portal-surface-stage-veil: rgba(13, 13, 28, 0.86);
         --portal-surface-card: #15162b;
         --portal-surface-collection: #111223;
+        --portal-surface-elevated: #0d0d1e;
+        --portal-surface-floating: #202033;
         --portal-stroke-hairline: rgba(236, 238, 246, 0.1);
         --context-usage-system: color-mix(in srgb, #eceef6 55%, transparent);
         --context-usage-tools: var(--ui-purple);
@@ -55,6 +57,8 @@
         --portal-surface-stage-veil: rgba(255, 255, 255, 0.82);
         --portal-surface-card: #ffffff;
         --portal-surface-collection: #f4f5f9;
+        --portal-surface-elevated: #ffffff;
+        --portal-surface-floating: #ffffff;
         --portal-stroke-hairline: rgba(23, 23, 26, 0.1);
         --context-usage-system: color-mix(in srgb, #17171a 55%, transparent);
         color-scheme: light;
@@ -71,40 +75,93 @@
         font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
-      #root {
+
+      /* A mock chat: a short thread above a composer, with the underside strip under it. */
+      .pv-column {
         display: flex;
         flex-direction: column;
-        align-items: flex-end;
-      }
-      .frame {
-        display: flex;
-        flex-direction: column;
-        width: var(--pane-w, 340px);
+        width: min(720px, 100vw - 32px);
         height: 100%;
+        margin: 0 auto;
+      }
+      .pv-thread {
+        flex: 1 1 auto;
         min-height: 0;
-        border-left: 1px solid var(--portal-stroke-hairline);
-        background: var(--portal-surface-collection);
-      }
-      .frame-tabs {
-        flex: none;
+        overflow: hidden;
         display: flex;
+        flex-direction: column;
         gap: 14px;
-        padding: 9px 14px 8px;
-        border-bottom: 1px solid var(--portal-stroke-hairline);
-        font-size: 11.5px;
-        color: var(--ui-text-tertiary);
+        padding: 26px 6px 0;
       }
-      .frame-tabs .on {
+      .pv-bubble {
+        align-self: flex-end;
+        max-width: 72%;
+        padding: 10px 14px;
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--ui-text-primary) 8%, transparent);
+        color: var(--ui-text-primary);
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .pv-reply {
+        max-width: 90%;
+        color: var(--ui-text-secondary);
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .pv-reply b {
         color: var(--ui-text-primary);
         font-weight: 600;
       }
-      .frame-body {
-        flex: 1 1 auto;
-        min-height: 0;
+      .pv-reply ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
       }
-      html.solo .frame {
-        align-self: stretch;
-        width: min(100vw, var(--pane-w, 340px));
+      .pv-dock {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 16px;
+      }
+      .pv-composer {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 14px 14px 10px;
+        border: 1px solid var(--portal-stroke-hairline);
+        border-radius: 18px;
+        background: var(--portal-surface-card);
+      }
+      .pv-input {
+        min-height: 22px;
+        font-size: 14px;
+        color: var(--ui-text-quaternary);
+      }
+      .pv-tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .pv-pill {
+        padding: 5px 10px;
+        border: 1px solid var(--portal-stroke-hairline);
+        border-radius: 999px;
+        font: 500 11.5px/1 var(--font-mono);
+        color: var(--ui-text-secondary);
+      }
+      .pv-send {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--ui-text-primary) 16%, transparent);
+      }
+      .pv-underside {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 5px 0;
       }
     </style>
   </head>

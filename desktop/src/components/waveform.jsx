@@ -13,7 +13,7 @@ const TOP = 10
  */
 export function Waveform({ samples, peak, now, live, label }) {
   const rawId = useId()
-  const gradientId = `cp-wave-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const gradientId = `cpw-wave-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
   const scale = Math.max(peak || 0, 8)
   const t0 = now - (MAX_SAMPLES - 1) * SAMPLE_MS
   const plot = []
@@ -37,7 +37,7 @@ export function Waveform({ samples, peak, now, live, label }) {
 
   return (
     <svg
-      className="cp-wave"
+      className="cpw-wave"
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="none"
       role="img"
@@ -46,15 +46,15 @@ export function Waveform({ samples, peak, now, live, label }) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="var(--cp-brand)" stopOpacity="0.32" />
-          <stop offset="100%" stopColor="var(--cp-brand)" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="var(--cpw-brand)" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="var(--cpw-brand)" stopOpacity="0.02" />
         </linearGradient>
       </defs>
-      <line className="cp-wave-grid" x1="0" x2={W} y1={TOP + (MID - TOP) / 2} y2={TOP + (MID - TOP) / 2} />
-      <line className="cp-wave-axis" x1="0" x2={W} y1={MID} y2={MID} />
-      <path className="cp-wave-area" d={area} fill={`url(#${gradientId})`} />
-      <path className="cp-wave-line" d={line} vectorEffect="non-scaling-stroke" />
-      {newest && live ? <circle className="cp-wave-head" cx={newest.x} cy={y(newest.tps)} r="2.6" /> : null}
+      <line className="cpw-wave-grid" x1="0" x2={W} y1={TOP + (MID - TOP) / 2} y2={TOP + (MID - TOP) / 2} />
+      <line className="cpw-wave-axis" x1="0" x2={W} y1={MID} y2={MID} />
+      <path className="cpw-wave-area" d={area} fill={`url(#${gradientId})`} />
+      <path className="cpw-wave-line" d={line} vectorEffect="non-scaling-stroke" />
+      {newest && live ? <circle className="cpw-wave-head" cx={newest.x} cy={y(newest.tps)} r="2.6" /> : null}
     </svg>
   )
 }

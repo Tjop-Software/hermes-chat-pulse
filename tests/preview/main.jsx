@@ -1,6 +1,7 @@
 /*
- * Mounts the real plugin's Pulse pane in a plain browser, on the stub SDK and the demo scenes.
- * Query string: scene=streaming|idle|heavy|fresh|empty, light=1, w=<px>, stage=1.
+ * Mounts the real plugin's widget in a mock chat (a short thread above a composer, the widget in
+ * the underside strip), on the stub SDK and the demo scenes.
+ * Query string: scene=streaming|idle|heavy|fresh|empty, light=1, open=1 (pins the card open), w=<px>.
  */
 import { QueryClientProvider } from '@tanstack/react-query'
 import { createRoot } from 'react-dom/client'
@@ -16,10 +17,6 @@ const scene = build(Date.now())
 const light = params.get('light') === '1'
 document.documentElement.classList.toggle('light', light)
 document.documentElement.classList.toggle('dark', !light)
-document.documentElement.classList.toggle('solo', params.get('stage') !== '1')
-if (params.get('w')) {
-  document.documentElement.style.setProperty('--pane-w', `${Math.max(240, Number(params.get('w')))}px`)
-}
 
 sdk.setScenario(scene)
 sdk.host.state.model.set(scene.model ?? '')
@@ -64,7 +61,7 @@ const ctx = {
 
 plugin.register(ctx)
 
-const pane = contributions.find(item => item.area === sdk.PANES_AREA)
+const widget = contributions.find(item => item.area === sdk.COMPOSER_AREAS.underside)
 const stopScript = scene.script
   ? scene.script({
       emit: (type, payload) => sdk.emit(type, payload, scene.sessionId ?? ''),
@@ -85,14 +82,29 @@ window.__pulse = {
 
 function Frame() {
   return (
-    <div className="frame">
-      <div className="frame-tabs">
-        <span>Overview</span>
-        <span>Files</span>
-        <span>Review</span>
-        <span className="on">Pulse</span>
+    <div className="pv-column">
+      <div className="pv-thread">
+        <div className="pv-bubble">Can you show what this chat is costing me, token by token?</div>
+        <div className="pv-reply">
+          <b>Here is the breakdown.</b> The context window holds the system prompt, tool definitions, memory and the
+          conversation; the prompt cache covers most of the stable prefix, so only the new turns are charged at full
+          price.
+          <ul>
+            <li>Input tokens are dominated by the cached prefix.</li>
+            <li>Output tokens come from the reply and its reasoning.</li>
+          </ul>
+        </div>
       </div>
-      <div className="frame-body">{pane ? pane.render() : null}</div>
+      <div className="pv-dock">
+        <div className="pv-composer">
+          <div className="pv-input">Message Hermes…</div>
+          <div className="pv-tools">
+            <span className="pv-pill">{scene.model ?? 'no model'}</span>
+            <span className="pv-send" />
+          </div>
+        </div>
+        <div className="pv-underside">{widget ? widget.render() : null}</div>
+      </div>
     </div>
   )
 }
@@ -102,3 +114,7 @@ createRoot(document.getElementById('root')).render(
     <Frame />
   </QueryClientProvider>
 )
+
+if (params.get('open') === '1') {
+  setTimeout(() => document.querySelector('.cpw-trigger')?.click(), 80)
+}

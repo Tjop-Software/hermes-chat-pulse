@@ -1,17 +1,19 @@
 /**
- * The plugin's SDK side: one meter fed by the gateway's events, the reactive snapshot the pane
+ * The plugin's SDK side: one meter fed by the gateway's events, the reactive atoms the widget
  * reads, and the two gateway queries (the usage seed and the context breakdown).
  */
 import { atom, host, useQuery, useValue } from '@hermes/plugin-sdk'
 import { SAMPLE_MS, createMeter } from './meter.js'
 
 export const PLUGIN_ID = 'chat-pulse'
-export const PANE_ID = `${PLUGIN_ID}:pulse`
 
 export const meter = createMeter()
 
 /** The live snapshot; replaced on every published meter update. */
 export const $live = atom(meter.snapshot())
+
+/** The hover card stays open after a click (and from the palette command) until dismissed. */
+export const $pinned = atom(false)
 
 meter.subscribe(snapshot => $live.set(snapshot))
 

@@ -1,15 +1,17 @@
 name: chat-pulse
 label: Chat Pulse
 kind: standalone
-version: 0.1.0-beta
+version: 0.2.0-beta
 author: tjopsec
 license: MIT
 homepage: https://github.com/Tjop-Software/hermes-chat-pulse
 description: >
-  A live telemetry panel beside the chat: model and provider, context window
-  use with a per-category breakdown, generation speed drawn as a scrolling
-  waveform, tokens, cache hit rate, latency, cost and what the agent is doing
-  right now. Reads the gateway's own events and state; no network calls, no
-  credentials, nothing written to disk.
+  A live telemetry widget under the composer: a context chip that opens a
+  hover card on the focused chat. The card is led by the context window (per
+  cent used, the segmented bar, the category rows), then the model and
+  provider, generation speed drawn as a scrolling waveform, tokens, cache hit
+  rate, latency, cost and what the agent is doing right now. Reads the
+  gateway's own events and state; no network calls, no credentials, nothing
+  written to disk.
 provides_tools: []
 provides_hooks: []

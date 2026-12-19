@@ -1,7 +1,7 @@
 {
   "name": "hermes-chat-pulse",
   "private": true,
-  "version": "0.1.0-beta",
+  "version": "0.2.0-beta",
   "description": "Build tooling for the Chat Pulse desktop half. React and the plugin SDK come from the host.",
   "type": "module",
   "scripts": {

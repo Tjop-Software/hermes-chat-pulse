@@ -55,9 +55,9 @@ export function contextView(usage, breakdown) {
   const percent =
     max > 0
       ? clamp(Math.round((used / max) * 100), 0, 100)
-      : reported === null
-        ? null
-        : clamp(Math.round(reported), 0, 100)
+      : used > 0 && reported !== null
+        ? clamp(Math.round(reported), 0, 100)
+        : null
   const source =
     (typeof usage?.context_source === 'string' && usage.context_source) ||
     (typeof breakdown?.context_source === 'string' && breakdown.context_source) ||

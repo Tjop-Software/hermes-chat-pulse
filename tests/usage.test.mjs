@@ -97,6 +97,12 @@ test('contextView reports no window as not available', () => {
   assert.equal(view.used, 0)
 })
 
+test('contextView treats a zeroed breakdown as no reading, not as 0%', () => {
+  const view = contextView({ calls: 0 }, { categories: [], context_max: 0, context_percent: 0, context_used: 0 })
+  assert.equal(view.has, false)
+  assert.equal(view.percent, null)
+})
+
 test('partitionBreakdown scales segments to the measured fill and keeps backend order', () => {
   const breakdown = {
     categories: [
