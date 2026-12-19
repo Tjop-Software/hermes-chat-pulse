@@ -1,0 +1,4 @@
+desktop/plugin.js
+tests/preview/dist/
+package-lock.json
+.venv/

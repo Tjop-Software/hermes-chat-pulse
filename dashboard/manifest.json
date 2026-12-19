@@ -1,0 +1,10 @@
+{
+  "name": "chat-pulse",
+  "label": "Chat Pulse",
+  "description": "Live telemetry beside the chat: context window, model, speed, tokens, cache, latency and cost.",
+  "icon": "Gauge",
+  "version": "0.1.0-beta",
+  "tab": {
+    "hidden": true
+  }
+}
